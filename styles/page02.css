@@ -1,108 +1,269 @@
-/*  
-Le CSS est composer de selecteur, suivi d'un bloc de déclaration où se trouve des propriétés et des valeurs
-Il est possible d'ecrire le CSS dans une balise html "style" ou dans la la balise avec l'attribut "style" 
-ou dans un fichier externe
+/* ========================================
+   GUIDE CSS POUR DÉBUTANTS - PAGE 02
+   ======================================== */
+
+/* QU'EST-CE QUE LE CSS ?
+   
+   CSS (Cascading Style Sheets) = Feuilles de style en cascade
+   C'est le langage qui permet de styliser (mettre en forme) les pages HTML.
+   
+   SYNTAXE CSS :
+   sélecteur {
+     propriété: valeur;
+     autre-propriété: autre-valeur;
+   }
+   
+   CONSEIL DÉBUTANT - 3 façons d'écrire du CSS :
+   1. Dans un fichier externe (RECOMMANDÉ) : <link rel="stylesheet" href="style.css">
+   2. Dans une balise <style> dans le <head> du HTML
+   3. Directement dans une balise avec l'attribut style : <p style="color: red;">
+   
+   → Préférez TOUJOURS un fichier externe pour :
+     - Séparer le contenu (HTML) de la présentation (CSS)
+     - Réutiliser les styles sur plusieurs pages
+     - Faciliter la maintenance
 */
 
-/* Installation d'une font : */
+/* ========================================
+   POLICE PERSONNALISÉE - @font-face
+   ======================================== */
 
+/* @font-face permet d'importer une police personnalisée.
+   
+   CONSEIL DÉBUTANT :
+   - font-family : le nom que vous donnez à votre police
+   - src : chemin vers le fichier de police
+   - Formats recommandés : .woff2 (plus léger) puis .woff puis .ttf
+*/
 @font-face {
-  font-family: 'oswald';
-
-  src: url('../fonts/Oswald.ttf') format('truetype');
+  font-family: "oswald";
+  src: url("../fonts/Oswald.ttf") format("truetype");
 }
 
 body {
-  font-family: 'oswald';
+  font-family: "oswald"; /* Applique la police Oswald à tout le site */
   font-size: large;
+
+  /* CONSEIL DÉBUTANT - Héritage en CSS :
+     Les propriétés du <body> sont héritées par ses enfants.
+     Si vous mettez font-family sur body, tous les textes l'utiliseront
+     (sauf si vous les écrasez plus tard).
+  */
 }
+
+/* ========================================
+   STYLES DES TITRES
+   ======================================== */
+
 /* Header : style pour le texte */
 h1 {
-  margin: 0;
-  padding: 0;
-  text-align: center;
+  margin: 0; /* Supprime les marges externes */
+  padding: 0; /* Supprime les marges internes */
+  text-align: center; /* Centre le texte horizontalement */
   justify-content: center;
   vertical-align: middle;
-  letter-spacing: 2px;
+  letter-spacing: 2px; /* Espace entre les lettres */
   background-color: aquamarine;
+
+  /* CONSEIL DÉBUTANT - text-align vs justify-content :
+     - text-align : centre le TEXTE dans un élément
+     - justify-content : centre les ÉLÉMENTS dans un conteneur flex
+     → Pour centrer du texte, utilisez text-align !
+  */
 }
+
 h2 {
   margin: 5px;
   padding: 5px;
   width: 90%;
 }
+
 h3 {
   margin: 3px;
   padding: 3px;
 }
+
 p {
   margin: 2px;
   padding: 2px;
 }
+
+/* ========================================
+   SÉLECTEURS AVANCÉS - :nth-child()
+   ======================================== */
+
+/* :nth-child(4) sélectionne le 4ème enfant d'un élément.
+   
+   CONSEIL DÉBUTANT - Pseudo-classes structurelles :
+   - :nth-child(1) : premier enfant
+   - :nth-child(2n) : tous les éléments pairs (2, 4, 6...)
+   - :nth-child(odd) : éléments impairs (1, 3, 5...)
+   - :nth-child(even) : éléments pairs (2, 4, 6...)
+   - :last-child : dernier enfant
+*/
 header :nth-child(4) {
   background-color: rgb(231, 254, 255);
 }
+
 header :nth-child(4) {
-  box-shadow: 10px 5px 5px rgb(28, 28, 28);
-  text-shadow: 5px 5px 5px;
+  /* OMBRES EN CSS */
+  box-shadow: 10px 5px 5px rgb(28, 28, 28); /* Ombre portée sur la boîte */
+  text-shadow: 5px 5px 5px; /* Ombre portée sur le texte */
+
+  /* CONSEIL DÉBUTANT - box-shadow :
+     box-shadow: décalage-horizontal décalage-vertical flou couleur;
+     Exemple : box-shadow: 10px 5px 5px black;
+       - 10px : l'ombre va 10px vers la droite
+       - 5px : l'ombre va 5px vers le bas
+       - 5px : flou de 5px
+       - black : couleur de l'ombre
+  */
 }
 
+/* Sélecteur descendant avec pseudo-classe */
 header :nth-child(6) em {
-  text-transform: uppercase;
+  text-transform: uppercase; /* Met le texte en MAJUSCULES */
+
+  /* CONSEIL DÉBUTANT - text-transform :
+     - uppercase : TOUT EN MAJUSCULES
+     - lowercase : tout en minuscules
+     - capitalize : Première Lettre De Chaque Mot En Majuscule
+  */
 }
 
 header :nth-child(6) strong {
   color: brown;
-  position: relative;
-  z-index: -1;
-  left: 5px;
-  bottom: 5px;
+  position: relative; /* Permet de déplacer l'élément avec left/top/right/bottom */
+  z-index: -1; /* Place l'élément DERRIÈRE (z-index négatif) */
+  left: 5px; /* Décale de 5px vers la droite */
+  bottom: 5px; /* Décale de 5px vers le haut */
+
+  /* CONSEIL DÉBUTANT - position: relative :
+     - L'élément reste dans le flux normal
+     - On peut le déplacer avec left, top, right, bottom
+     - Son espace d'origine est conservé
+  */
 }
+
+/* ========================================
+   STYLES DES LIENS - PSEUDO-CLASSES
+   ======================================== */
+
 /* Article : style pour les liens */
 article {
   background-color: antiquewhite;
   margin-top: 20px;
 }
+
 article a {
-  text-decoration: none;
+  text-decoration: none; /* Enlève le soulignement */
   color: brown;
-  font-weight: 600;
+  font-weight: 600; /* Épaisseur de la police (100-900) */
+
+  /* CONSEIL DÉBUTANT - font-weight :
+     - normal ou 400 : poids normal
+     - bold ou 700 : gras
+     - 100-900 : niveaux de graisse (100 = très fin, 900 = très gras)
+  */
 }
+
+/* :visited sélectionne les liens déjà visités */
 article a:visited {
   text-decoration: none;
-  color: #3f9619;
+  color: #3f9619; /* Couleur hexadécimale */
+
+  /* CONSEIL DÉBUTANT - États des liens :
+     - a : lien normal
+     - a:visited : lien déjà visité
+     - a:hover : lien survolé par la souris
+     - a:active : lien en cours de clic
+     - a:focus : lien sélectionné au clavier (Tab)
+     
+     ORDRE IMPORTANT (LoVe HAte) : Link, Visited, Hover, Active
+  */
 }
+
+/* :hover sélectionne un élément survolé par la souris */
 article a:hover {
   color: #5be6ff;
-  text-decoration: underline wavy #3f9619;
+  text-decoration: underline wavy #3f9619; /* Soulignement ondulé vert */
+
+  /* CONSEIL DÉBUTANT - text-decoration :
+     text-decoration: type style couleur;
+     Types : none, underline, overline, line-through
+     Styles : solid, double, dotted, dashed, wavy
+  */
 }
-/* Aside : centrer un élément */
+
+/* ========================================
+   CENTRER UN ÉLÉMENT - Technique margin: auto
+   ======================================== */
+
+/* Aside : exemple de centrage horizontal */
 aside {
   background-color: aquamarine;
 }
+
 aside p {
-  width: 70%;
-  margin: auto;
-  padding: auto;
+  width: 70%; /* L'élément doit avoir une largeur définie */
+  margin: auto; /* Centre horizontalement */
+
+  /* CONSEIL DÉBUTANT - Centrer horizontalement :
+     Pour centrer un élément de bloc (display: block) :
+     1. Donnez-lui une width (moins de 100%)
+     2. Utilisez margin: auto
+     
+     ATTENTION : margin: auto ne centre que horizontalement,
+     pas verticalement !
+  */
+
+  /* Note : padding: auto n'existe pas en CSS et sera ignoré */
 }
-/* Footer */
+
+/* ========================================
+   FOOTER - BOUTONS STYLISÉS
+   ======================================== */
+
 footer div {
   width: 150px;
-  margin: auto;
-  padding: auto;
+  margin: auto; /* Centre la div */
 }
+
 footer button {
-  padding: 10px;
+  padding: 10px; /* Espace interne du bouton */
   font-size: larger;
-  cursor: pointer;
+  cursor: pointer; /* Change le curseur en main (☝) */
   margin: 5px;
+
+  /* CONSEIL DÉBUTANT - cursor: pointer :
+     Change l'apparence du curseur quand on survole l'élément.
+     - pointer : main avec doigt pointé (pour les clics)
+     - default : flèche normale
+     - text : curseur texte (I)
+     - not-allowed : interdit (⛔)
+  */
 }
-/* Float */
+
+/* ========================================
+   FLOAT - ANCIENNE MÉTHODE DE MISE EN PAGE
+   ======================================== */
+
+/* ATTENTION : float est une ANCIENNE technique !
+   Aujourd'hui, préférez FLEXBOX ou GRID.
+   
+   CONSEIL DÉBUTANT :
+   - float: left fait "flotter" l'élément à gauche
+   - Les éléments suivants s'enroulent autour
+   - PROBLÈME : il faut utiliser "clear" pour arrêter le float
+   - C'EST COMPLIQUÉ ET FRAGILE !
+   → Utilisez Flexbox à la place (plus simple et plus puissant)
+*/
 .floatContainer {
   width: 100%;
-  align-items: center;
+  align-items: center; /* Ne fonctionne pas sans display: flex */
   background-color: black;
 }
+
 .floatContainer div {
   width: 15%;
   height: 150px;
@@ -111,43 +272,132 @@ footer button {
   margin-right: 5px;
   padding: 0;
   background-color: #3f9619;
-  float: left;
+  float: left; /* Les div flottent à gauche */
   color: aliceblue;
 }
+
 .clearFloat {
-  clear: both;
+  clear: both; /* Arrête l'effet du float */
+
+  /* CONSEIL DÉBUTANT - clear :
+     - clear: left : arrête les floats à gauche
+     - clear: right : arrête les floats à droite
+     - clear: both : arrête tous les floats
+     
+     Sans clear, les éléments suivants s'enroulent autour des floats !
+  */
 }
-/* Box-sizing */
+
+/* ========================================
+   BOX-SIZING - GESTION DE LA TAILLE DES BOÎTES
+   ======================================== */
+
+/* C'est l'un des concepts les PLUS IMPORTANTS du CSS ! */
+
 .containerBox {
   width: 50%;
   background-color: black;
 }
+
+/* box-sizing: content-box (par défaut) */
 .contentBox {
   width: 100%;
   height: 100px;
   padding: 10px;
   background-color: aquamarine;
-  box-sizing: content-box;
+  box-sizing: content-box; /* Par défaut */
   border: 5px solid red;
   margin: 15px;
+
+  /* CONSEIL DÉBUTANT - box-sizing: content-box :
+     
+     Avec content-box (DÉFAUT) :
+     Largeur totale = width + padding + border
+     
+     Exemple ici :
+     - width: 100% (disons 500px)
+     - padding: 10px (gauche) + 10px (droite) = 20px
+     - border: 5px (gauche) + 5px (droite) = 10px
+     → Largeur totale = 500px + 20px + 10px = 530px !
+     
+     PROBLÈME : La boîte déborde du conteneur de 50% (500px) !
+     C'est TRÈS frustrant pour les débutants.
+  */
 }
+
+/* box-sizing: border-box (RECOMMANDÉ !) */
 .borderBox {
   width: 100%;
   height: 100px;
   padding: 10px;
   background-color: aquamarine;
-  box-sizing: border-box;
+  box-sizing: border-box; /* UTILISEZ TOUJOURS CECI ! */
   border: 5px solid red;
   margin: 15px;
+
+  /* CONSEIL DÉBUTANT - box-sizing: border-box :
+     
+     Avec border-box (RECOMMANDÉ) :
+     Largeur totale = width (padding et border INCLUS)
+     
+     Exemple ici :
+     - width: 100% (disons 500px)
+     - padding et border sont INCLUS dans les 500px
+     → Largeur totale = exactement 500px !
+     
+     SOLUTION : La boîte reste dans le conteneur !
+     
+     ASTUCE PRO :
+     Ajoutez ceci au début de TOUS vos CSS :
+     
+     * {
+       box-sizing: border-box;
+     }
+     
+     Ça applique border-box à TOUS les éléments et évite
+     les problèmes de débordement !
+  */
 }
-/* flex-box */
+
+/* ========================================
+   FLEXBOX - MISE EN PAGE MODERNE
+   ======================================== */
+
+/* FLEXBOX est l'un des outils les PLUS PUISSANTS du CSS moderne !
+   Il permet de créer des mises en page flexibles et responsives facilement.
+*/
+
 .containerFlexBox {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
+  display: flex; /* Active le mode Flexbox */
+  flex-wrap: wrap; /* Les éléments passent à la ligne si nécessaire */
+  align-items: center; /* Centre verticalement les éléments */
+  justify-content: center; /* Centre horizontalement les éléments */
   border: coral solid 5px;
+
+  /* CONSEIL DÉBUTANT - Flexbox en 5 propriétés essentielles :
+     
+     SUR LE CONTENEUR (parent) :
+     1. display: flex; → Active Flexbox
+     2. flex-direction: row | column → Direction (horizontal | vertical)
+     3. justify-content: center | space-between | space-around
+        → Alignement sur l'axe PRINCIPAL (horizontal si row)
+     4. align-items: center | stretch | flex-start | flex-end
+        → Alignement sur l'axe SECONDAIRE (vertical si row)
+     5. flex-wrap: nowrap | wrap → Retour à la ligne ou pas
+     
+     SUR LES ENFANTS (items) :
+     - flex: 1; → Prend tout l'espace disponible
+     - flex-grow: 1; → Peut grandir
+     - flex-shrink: 1; → Peut rétrécir
+     
+     POURQUOI FLEXBOX EST GÉNIAL :
+     - Centre facilement (horizontalement ET verticalement)
+     - Crée des mises en page responsives
+     - Répartit l'espace automatiquement
+     - Remplace float (moins de bugs)
+  */
 }
+
 .FlexBoxItem {
   width: 150px;
   height: 150px;
@@ -155,25 +405,74 @@ footer button {
   background-color: blue;
   margin: 5px;
   color: aliceblue;
+
+  /* CONSEIL DÉBUTANT :
+     Ces éléments ont une taille fixe (150px).
+     Avec flex-wrap: wrap, ils passent à la ligne
+     quand il n'y a plus de place !
+  */
 }
-/* grid */
+
+/* ========================================
+   CSS GRID - MISE EN PAGE 2D
+   ======================================== */
+
+/* CSS GRID est ENCORE PLUS PUISSANT que Flexbox !
+   Il permet de créer des grilles bidimensionnelles (lignes ET colonnes).
+   
+   CONSEIL DÉBUTANT - Flexbox vs Grid :
+   - Flexbox : pour des mises en page 1D (une rangée OU une colonne)
+   - Grid : pour des mises en page 2D (rangées ET colonnes)
+   
+   Exemples d'usage :
+   - Flexbox : menu de navigation, liste de cartes
+   - Grid : mise en page complète, galerie d'images, tableau de bord
+*/
+
 .bigGridContainer {
-  display: grid;
+  display: grid; /* Active le mode Grid */
   background-color: black;
+
+  /* Définit 3 colonnes : 25% + 25% + 50% = 100% */
   grid-template-columns: 25% 25% 50%;
+
+  /* Définit 1 rangée de 500px de hauteur */
   grid-template-rows: 500px;
+
   margin: 0;
   padding: 0;
+
+  /* CONSEIL DÉBUTANT - grid-template-columns :
+     
+     Plusieurs façons de définir les colonnes :
+     - En pourcentages : 33% 33% 33%
+     - En fractions : 1fr 1fr 1fr (3 colonnes égales)
+     - En pixels : 200px 400px 200px
+     - Mixte : 200px 1fr 200px (colonnes fixes + fluide)
+     - repeat : repeat(3, 1fr) = 1fr 1fr 1fr
+     
+     ASTUCE : Utilisez fr (fraction) pour des colonnes flexibles !
+     
+     Exemples :
+     grid-template-columns: 1fr 1fr 1fr; → 3 colonnes égales
+     grid-template-columns: 200px 1fr; → sidebar fixe + contenu fluide
+     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+       → colonnes responsives automatiques !
+  */
 }
+
 .containerGrid1 {
   background-color: aqua;
 }
+
 .containerGrid2 {
   background-color: rgb(0, 166, 111);
 }
+
 .containerGrid3 {
   background-color: #3f9619;
 }
+
 .containerGrid1 div {
   border: red solid 2px;
   height: 15%;

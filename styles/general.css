@@ -1,98 +1,240 @@
+/* ========================================
+   FICHIER CSS GÉNÉRAL - STYLES COMMUNS
+   ======================================== */
+
+/* Ce fichier contient les styles CSS appliqués à TOUTES les pages du site.
+   
+   CONSEIL DÉBUTANT - Organisation des fichiers CSS :
+   - general.css : styles communs (navigation, polices, reset)
+   - page-specifique.css : styles uniquement pour une page
+   
+   SYNTAXE CSS :
+   sélecteur {
+     propriété: valeur;
+   }
+*/
+
+/* ========================================
+   POLICE PERSONNALISÉE - @font-face
+   ======================================== */
+
+/* @font-face permet d'importer une police personnalisée dans votre site.
+   Au lieu d'utiliser Arial ou Times, vous pouvez utiliser n'importe quelle police !
+   
+   CONSEIL DÉBUTANT :
+   - font-family : le nom que vous donnez à votre police (vous l'utiliserez après)
+   - src : le chemin vers le fichier de police (.ttf, .woff, .woff2)
+   - Le "../" signifie "remonter d'un dossier" (de styles/ vers la racine)
+   
+   FORMATS DE POLICE :
+   - .ttf (TrueType) : compatible partout mais plus lourd
+   - .woff/.woff2 (Web Open Font Format) : optimisé pour le web, plus léger
+*/
 @font-face {
   font-family: "lato";
   font-style: normal;
   font-weight: normal;
   src: url("../fonts/Lato.ttf") format("truetype");
 }
+
+/* ========================================
+   STYLES DES TITRES H1
+   ======================================== */
+
+/* Sélecteur de balise : cible TOUS les <h1> du site */
 h1 {
   height: 100px;
-  justify-content: center;
-  align-items: center;
+  justify-content: center; /* Centre le contenu horizontalement (si flex) */
+  align-items: center; /* Centre le contenu verticalement (si flex) */
+
+  /* CONSEIL DÉBUTANT :
+     justify-content et align-items ne fonctionnent qu'avec display: flex
+     Ici il manque "display: flex;" pour que ça marche !
+  */
 }
+
+/* ========================================
+   RESET CSS - BALISE <body>
+   ======================================== */
+
+/* Le <body> englobe tout le contenu visible de la page.
+   On réinitialise ses marges pour éviter les espacements par défaut du navigateur.
+   
+   CONSEIL DÉBUTANT - Pourquoi margin: 0 et padding: 0 ?
+   - Les navigateurs ajoutent des marges par défaut (8px généralement)
+   - margin: 0 supprime l'espace EXTERNE
+   - padding: 0 supprime l'espace INTERNE
+   - C'est ce qu'on appelle un "CSS Reset"
+*/
 body {
   margin: 0;
   padding: 0;
 }
+
+/* ========================================
+   NAVIGATION - MENU FIXE EN HAUT
+   ======================================== */
+
+/* Sélecteur de balise : cible toutes les balises <nav> */
 nav {
   margin: 0;
   padding: 0;
-  font-family: "lato";
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  font-family: "lato"; /* Utilise la police Lato définie plus haut */
+
+  /* FLEXBOX : système de mise en page moderne et puissant */
+  display: flex; /* Active le mode flexbox */
+  flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si nécessaire */
+  justify-content: center; /* Centre les éléments horizontalement */
+
+  /* APPARENCE */
   background-color: black;
   height: 50px;
-  position: fixed;
-  width: 100%;
+
+  /* POSITION FIXE : le menu reste visible même en scrollant */
+  position: fixed; /* Fixe l'élément par rapport à la fenêtre */
+  width: 100%; /* Prend toute la largeur */
+
+  /* CONSEIL DÉBUTANT - position: fixed :
+     - L'élément reste à sa place même quand on scroll
+     - Parfait pour les menus de navigation
+     - ATTENTION : les autres éléments passent SOUS le menu fixe !
+       C'est pourquoi on a besoin de .navPlace pour compenser
+  */
+
   text-align: center;
-  justify-content: center;
-  vertical-align: text-bottom;
-  vertical-align: middle;
-  line-height: 50px;
+  vertical-align: middle; /* Note : vertical-align ne fonctionne pas dans flex */
+  line-height: 50px; /* Astuce pour centrer verticalement le texte */
 }
 
+/* Sélecteur descendant : cible les <a> qui sont DANS <nav> */
 nav a {
   font-family: "lato";
-  display: block;
-  text-decoration: none;
+  display: block; /* L'élément prend toute la largeur disponible */
+  text-decoration: none; /* Enlève le soulignement des liens */
   font-size: large;
-  width: 19%;
+  width: 19%; /* 5 liens × 19% = 95% (on laisse 5% d'espace) */
   color: white;
   height: 50px;
+
+  /* CONSEIL DÉBUTANT - text-decoration: none :
+     Par défaut, les liens <a> sont soulignés.
+     Cette propriété enlève le soulignement.
+  */
 }
+
+/* Sélecteur descendant : cible les <div> qui sont DANS <nav> */
 nav div {
   display: block;
   text-decoration: none;
-
   height: 50px;
   width: 100%;
 }
+
+/* PSEUDO-CLASSE :hover - Effet au survol de la souris */
 nav div:hover {
-  background-color: rgb(26, 58, 100);
-  border-bottom: ghostwhite 5px solid;
+  background-color: rgb(26, 58, 100); /* Change la couleur de fond */
+  border-bottom: ghostwhite 5px solid; /* Ajoute une bordure en bas */
+
+  /* CONSEIL DÉBUTANT - :hover :
+     - S'active quand la souris passe sur l'élément
+     - Permet de créer des effets interactifs sans JavaScript
+     - Fonctionne sur presque tous les éléments
+  */
 }
+
+/* ========================================
+   ESPACE DE COMPENSATION POUR LE MENU FIXE
+   ======================================== */
+
+/* Cette classe crée un espace vide de la même hauteur que le menu.
+   Pourquoi ? Parce que le menu est en position: fixed, il ne prend pas de place
+   dans le flux normal du document. Sans cet espace, le contenu passerait SOUS le menu.
+   
+   CONSEIL DÉBUTANT :
+   Quand vous utilisez position: fixed ou position: absolute,
+   pensez toujours à compenser l'espace !
+*/
 .navPLace {
   margin: 0;
   padding: 0;
-  height: 50px;
+  height: 50px; /* Même hauteur que le nav */
   width: 100%;
 }
 
+/* ========================================
+   CONTENEUR DE BOUTONS EN FLEXBOX
+   ======================================== */
+
+/* Sélecteur d'ID : cible l'élément avec id="buttonsFlex"
+   
+   CONSEIL DÉBUTANT - # pour les ID, . pour les classes :
+   - #monId { } → cible id="monId" (UNIQUE sur la page)
+   - .maClasse { } → cible class="maClasse" (peut être réutilisé)
+*/
 #buttonsFlex {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
+  flex-wrap: wrap; /* Les boutons passent à la ligne si pas assez de place */
+  align-items: center; /* Centre verticalement */
+  justify-content: center; /* Centre horizontalement */
 }
+
 #buttonsFlex button {
   width: 20%;
   height: 80px;
 }
+
+/* ========================================
+   COMPTEURS EN FLEXBOX
+   ======================================== */
 
 #CounterbuttonsFlex {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  text-justify: center;
-  text-align: center;
+  text-align: center; /* Centre le texte horizontalement */
+
+  /* Note : text-justify n'est pas une propriété CSS standard valide */
 }
+
 #CounterbuttonsFlex div {
   width: 20%;
   height: 40px;
   background-color: rgb(9, 121, 121);
-  text-justify: center;
   text-align: center;
   color: wheat;
   font-size: larger;
-  border: 6px double white;
+  border: 6px double white; /* Bordure double blanche de 6px */
+
+  /* box-sizing: border-box est TRÈS IMPORTANT !
+     
+     CONSEIL DÉBUTANT - box-sizing :
+     - content-box (défaut) : width = contenu uniquement
+       → Si width: 20% + border: 6px, la largeur totale = 20% + 12px
+       → Les éléments débordent !
+     
+     - border-box : width = contenu + padding + border
+       → Si width: 20%, la bordure est INCLUSE dans les 20%
+       → Les éléments s'alignent parfaitement !
+  */
   box-sizing: border-box;
 }
+
+/* ========================================
+   PARAGRAPHE STYLISÉ
+   ======================================== */
+
 #pragraff {
   width: 80%;
   background-color: black;
   color: white;
-  margin: auto;
-  text-justify: center;
+  margin: auto; /* Centre horizontalement un élément de bloc */
   text-align: center;
+
+  /* CONSEIL DÉBUTANT - margin: auto pour centrer :
+     Pour centrer horizontalement un élément :
+     1. Donnez-lui une largeur (width)
+     2. Utilisez margin: auto
+     → L'élément sera centré !
+  */
 }

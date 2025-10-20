@@ -1,103 +1,246 @@
-// Le mode 'use strict' impose une qualité de code
-`use strict`;
+/* ========================================
+   GUIDE JAVASCRIPT POUR DÉBUTANTS
+   ======================================== */
 
-console.log("test en console pour vérifier la connexion au  fichier html :");
+/* QU'EST-CE QUE JAVASCRIPT ?
+   
+   JavaScript (JS) est un langage de programmation qui permet de rendre
+   les pages web INTERACTIVES et DYNAMIQUES.
+   
+   CONSEIL DÉBUTANT - HTML vs CSS vs JavaScript :
+   - HTML : Structure (le squelette)
+   - CSS : Apparence (les vêtements)
+   - JavaScript : Comportement (les mouvements, l'interactivité)
+   
+   Exemple :
+   - HTML : Crée un bouton <button>Cliquez</button>
+   - CSS : Le rend joli (couleurs, taille, etc.)
+   - JavaScript : Fait quelque chose quand on clique
+*/
+
+/* ========================================
+   MODE STRICT - 'use strict'
+   ======================================== */
+
+/* Le mode 'use strict' impose une qualité de code plus stricte.
+   Il empêche certaines erreurs courantes et rend le code plus sûr.
+   
+   CONSEIL DÉBUTANT :
+   - Mettez TOUJOURS "use strict"; en première ligne
+   - Ça force à déclarer les variables (let, const, var)
+   - Ça détecte des erreurs cachées
+   - Ça rend votre code plus professionnel
+   
+   Sans "use strict", ce code fonctionne (MAUVAIS !) :
+   x = 5; // Crée une variable globale par erreur
+   
+   Avec "use strict", ça génère une erreur (BON !) :
+   x = 5; // Error: x is not defined
+*/
+"use strict";
+
+/* ========================================
+   CONSOLE.LOG - AFFICHER DES MESSAGES
+   ======================================== */
+
+/* console.log() affiche des messages dans la console du navigateur.
+   
+   CONSEIL DÉBUTANT - Comment voir la console :
+   - Chrome/Edge : F12 ou Ctrl+Shift+I → onglet "Console"
+   - Firefox : F12 ou Ctrl+Shift+K → onglet "Console"
+   - Safari : Cmd+Option+C → onglet "Console"
+   
+   C'est l'outil n°1 pour DÉBUGGER (trouver les erreurs) !
+*/
+console.log("test en console pour vérifier la connexion au fichier html :");
 console.log("Ho yeah !");
 
-// commentaire monoligne
-/*
-commentaire sur 
-plusieurs 
-lignes
-*/
+/* ========================================
+   COMMENTAIRES EN JAVASCRIPT
+   ======================================== */
+
+// Commentaire monoligne : tout ce qui suit // est ignoré
 
 /*
-            ---LES VARIABLES ---
+   Commentaire multiligne :
+   Tout ce qui est entre les étoiles est ignoré.
+   Pratique pour de longues explications !
 */
-let maVariable1 = 1;
-const maVariable2 = 2;
-var maVariable3 = 3;
+
+/* CONSEIL DÉBUTANT - Bonnes pratiques des commentaires :
+   - Expliquez POURQUOI, pas ce que fait le code
+   - Commentez les parties complexes
+   - Ne commentez pas l'évident : x = 5; // met 5 dans x ← INUTILE !
+*/
+
+/* ========================================
+   VARIABLES - let, const, var
+   ======================================== */
+
+/* Les variables stockent des données (nombres, texte, etc.).
+   
+   CONSEIL DÉBUTANT - 3 façons de déclarer une variable :
+   
+   1. let : variable MODIFIABLE, portée locale (bloc)
+      let x = 5;
+      x = 10; // OK, on peut changer
+   
+   2. const : variable NON MODIFIABLE (constante), portée locale
+      const y = 5;
+      y = 10; // ERREUR ! On ne peut pas changer
+   
+   3. var : ANCIENNE syntaxe, évitez-la !
+      var z = 5; // Problèmes de portée, bugs difficiles
+   
+   RÈGLE D'OR :
+   - Utilisez const PAR DÉFAUT
+   - Utilisez let SEULEMENT si la valeur doit changer
+   - N'utilisez JAMAIS var (c'est obsolète)
+*/
+
+let maVariable1 = 1;  // Modifiable
+const maVariable2 = 2;  // Non modifiable
+var maVariable3 = 3;  // ⚠️ ÉVITEZ var !
+
 console.log("-- Variable déclarée à = 1 -- resultat :");
 console.log(maVariable1);
-// changer une valeur pas besoin de let ou var (impossble pour const) :
+
+// Changer une valeur : pas besoin de remettre let ou const
+// (impossible pour const car c'est une constante)
 console.log("-- Variable modifiée à = 3 -- resultat :");
-maVariable1 = 3;
+maVariable1 = 3;  // ✅ OK car c'est let
 console.log(maVariable1);
 
-/*
-            ---LES TYPES DE VARIABLES / DE DONNEES---
+// maVariable2 = 5; // ❌ ERREUR ! const ne peut pas être modifié
+
+/* ========================================
+   TYPES DE DONNÉES EN JAVASCRIPT
+   ======================================== */
+
+/* JavaScript a plusieurs types de données primitifs :
+   
+   1. Boolean : true ou false (vrai ou faux)
+   2. Number : nombres (entiers ou décimaux)
+   3. String : texte (entre guillemets "..." ou '...')
+   4. Null : absence volontaire de valeur
+   5. Undefined : variable déclarée mais pas encore définie
+   6. BigInt : très grands nombres (rarement utilisé)
+   7. Symbol : identifiant unique (avancé)
 */
 
-// Booléan
+// Boolean : vrai ou faux
 let maVariableTrue = true;
 let maVariableFalse = false;
-// Null
+
+// Null : "rien" (volontairement vide)
 let maVariableNull = null;
-// Undefined
+
+// Undefined : "pas encore défini"
 let maVariableUndefined = undefined;
-// Number
+// ou simplement : let maVariable; (undefined par défaut)
+
+// Number : tous les nombres (entiers et décimaux)
 let maVariableNumber1 = 123;
 let maVariableNumber2 = 123.123;
-// BigInt (trop grand pour etre représenté)
+
+// BigInt : très grands nombres (au-delà de Number.MAX_SAFE_INTEGER)
 let maVariableBigInt = BigInt(9007199254740991);
-// String
-let maVariableString = "123";
+
+// String : texte (entre guillemets "" ou '')
+let maVariableString = "123";  // ⚠️ C'est du TEXTE, pas un nombre !
 let maVariableStringPX = "123px";
 let maVariableStringVirgule = "123.123";
 
-// 123 n'est pas équivalent à "123"
-// 123 + "123" = "123132"
-// 123 - "123" = 0 car le -, le / et le * convertissent le string en nombre
+/* ========================================
+   DIFFÉRENCE NUMBER vs STRING
+   ======================================== */
+
+/* ATTENTION : 123 n'est PAS équivalent à "123" !
+   
+   - 123 est un NUMBER (nombre) → on peut calculer avec
+   - "123" est une STRING (texte) → c'est juste du texte
+   
+   CONSEIL DÉBUTANT - Opérations avec des strings :
+   - Le + CONCATÈNE (colle) les strings
+   - Les -, *, / CONVERTISSENT automatiquement en nombre
+*/
+
+// 123 + "123" = "123123" (concaténation)
+// 123 - "123" = 0 (conversion puis soustraction)
 
 console.log("-- Calcul de '123' + 123 :");
-console.log(maVariableNumber1 + maVariableString);
+console.log(maVariableNumber1 + maVariableString);  // "123123"
+
 let calculNumberString = maVariableNumber1 + maVariableString;
-console.log("type du resultat de '123' + 123 :");
-console.log(typeof (maVariableNumber1 + maVariableString));
-/*
-            ---LES CONVERTIONS POSSIBLES---
+
+console.log("type du résultat de '123' + 123 :");
+console.log(typeof (maVariableNumber1 + maVariableString));  // "string"
+
+/* ========================================
+   CONVERSIONS DE TYPES
+   ======================================== */
+
+/* JavaScript peut convertir les données d'un type à un autre.
+   
+   CONSEIL DÉBUTANT - Fonctions de conversion :
+   - Number("123") → convertit en nombre : 123
+   - String(123) → convertit en texte : "123"
+   - parseInt("123px") → extrait le nombre : 123
+   - parseFloat("123.45") → extrait le nombre décimal : 123.45
 */
-// Convertir en Number ou String
-console.log("-- Convertion d'une string en number :");
-console.log(Number(maVariableString));
-console.log("-- Convertion d'un number en string :");
-console.log(String(maVariableString));
-console.log("-- Convertion d'une true en number :");
-console.log(Number(maVariableTrue));
-console.log("-- Convertion d'un undefined en number :");
-console.log(Number(maVariableUndefined));
-console.log("-- Convertion d'un true en string :");
-console.log(String(maVariableTrue));
-console.log(maVariableNumber1.toString());
-console.log("-- Recupération des number dans un string (123px) : ");
-console.log(parseInt(maVariableStringPX));
-console.log("-- couper un number à la virgule (123.123) : ");
-console.log(parseInt(maVariableNumber2));
-console.log("-- convertir un string en number à la virgule '123.123' : ");
-console.log(parseFloat(maVariableStringVirgule));
-/*
-            ---LES KEYWORDS - mots réservé à javascript---
+
+// Convertir String → Number
+console.log("-- Conversion d'une string en number :");
+console.log(Number(maVariableString));  // 123
+
+// Convertir Number → String
+console.log("-- Conversion d'un number en string :");
+console.log(String(maVariableNumber1));  // "123"
+
+// Convertir Boolean → Number
+console.log("-- Conversion d'un true en number :");
+console.log(Number(maVariableTrue));  // 1 (true = 1, false = 0)
+
+// Convertir Undefined → Number
+console.log("-- Conversion d'un undefined en number :");
+console.log(Number(maVariableUndefined));  // NaN (Not a Number)
+
+// Convertir Boolean → String
+console.log("-- Conversion d'un true en string :");
+console.log(String(maVariableTrue));  // "true"
+
+// Autre méthode : .toString()
+console.log(maVariableNumber1.toString());  // "123"
+
+// parseInt : extrait le nombre (ignore le reste)
+console.log("-- Récupération du number dans un string (123px) : ");
+console.log(parseInt(maVariableStringPX));  // 123 (ignore "px")
+
+// parseInt : coupe les décimales
+console.log("-- Couper un number à la virgule (123.123) : ");
+console.log(parseInt(maVariableNumber2));  // 123 (coupe .123)
+
+// parseFloat : garde les décimales
+console.log("-- Convertir un string en number à virgule '123.123' : ");
+console.log(parseFloat(maVariableStringVirgule));  // 123.123
+
+/* ========================================
+   MOTS-CLÉS RÉSERVÉS (KEYWORDS)
+   ======================================== */
+
+/* Les mots-clés sont des mots RÉSERVÉS par JavaScript.
+   Vous NE POUVEZ PAS les utiliser comme noms de variables.
+   
+   CONSEIL DÉBUTANT :
+   - Ne nommez JAMAIS une variable : let, const, if, for, function, etc.
+   - Exemple d'erreur : let let = 5; ❌ INTERDIT !
 */
-//Exemple
+
 console.log("-- Exemple de keywords en javascript : ");
 console.log(`
-await	
-break	
-case	
-catch	
-class
-const	
-continue	
-debugger	
-default	
-delete
-do	
-else	
-enum	
-export	
-extends
-false	
-finally	
+Mots-clés réservés en JavaScript :
+await, break, case, catch, class, const, continue, debugger, default, delete,
+do, else, enum, export, extends, false, finally,
 for	
 function	
 if
