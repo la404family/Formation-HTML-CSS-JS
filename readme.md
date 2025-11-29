@@ -2,7 +2,7 @@
 
 > Projet pédagogique complet pour apprendre les bases du développement web
 
----
+---> https://la404family.github.io/Formation-HTML-CSS-JS/
 
 ## 📖 À propos de cette formation
 
